@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حصاد التفاح – جدول ضرب ٩</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4cf;--card:#ffffff;--ink:#3b2a1a;--mute:#7a6246;--red:#d93a3a;--green:#2f9e44;--gold:#f5b700;--line:#f1dca0;--okbg:#dcf5e0;--nobg:#ffe3dc;--no:#b3341a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2108;--card:#3d3010;--ink:#fff3d1;--mute:#e0c88e;--red:#ff6b6b;--green:#69db7c;--gold:#ffd43b;--line:#5c4a18;--okbg:#1c4a26;--nobg:#5a2a20;--no:#ffb4a1}}
+:root[data-theme="dark"]{--bg:#2a2108;--card:#3d3010;--ink:#fff3d1;--mute:#e0c88e;--red:#ff6b6b;--green:#69db7c;--gold:#ffd43b;--line:#5c4a18;--okbg:#1c4a26;--nobg:#5a2a20;--no:#ffb4a1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;font-weight:800;margin:4px 0 0}
+.sub{color:var(--mute);margin:0 0 12px}
+.crate{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:8px 14px;font-weight:800;font-size:1.15rem}
+.crate b{color:var(--red);font-size:1.5rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.step{color:var(--mute);font-size:.95rem}
+.story{font-size:1.15rem;margin:4px 0 8px}
+.baskets{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:1.9rem;line-height:1.2;margin:6px 0}
+.baskets span{animation:pop .35s ease backwards}
+.eq{font-size:2.6rem;font-weight:800;text-align:center;direction:ltr;margin:6px 0 10px;color:var(--red)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font:inherit;font-size:2rem;font-weight:800;padding:12px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s}
+.opt:active{transform:scale(.95)}
+.opt:focus-visible,.go:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--green);color:var(--green)}
+.opt.no{background:var(--nobg);border-color:var(--red);color:var(--no)}
+.fb{display:none;margin-top:12px;padding:10px 12px;border-radius:14px;font-size:1.05rem}
+.fb.ok{display:block;background:var(--okbg)}
+.fb.no{display:block;background:var(--nobg)}
+.go{font:inherit;font-size:1.2rem;font-weight:800;width:100%;margin-top:12px;padding:13px;border:0;border-radius:18px;background:var(--green);color:#fff;cursor:pointer}
+.hide{display:none}
+.big{font-size:3rem;text-align:center;margin:0}
+.end h2{text-align:center;margin:0 0 6px}
+.sdg{border:3px dashed var(--green);border-radius:16px;padding:12px;margin-top:12px}
+.rain{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(200deg);opacity:.8}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.baskets span,.rain{animation:none}.rain{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حصاد التفاح 🍎</h1>
+  <p class="sub">هدف التنمية المستدامة ٢: القضاء التام على الجوع. اجمع التفاح لتوزّعه على العائلات.</p>
+  <div class="crate"><span>صندوق الطعام 📦</span><span><b id="tot">٠</b> تفاحة</span></div>
+
+  <div class="card" id="game">
+    <div class="step" id="step"></div>
+    <p class="story" id="story"></p>
+    <div class="baskets" id="bk" aria-hidden="true"></div>
+    <div class="eq" id="eq"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" role="status"></div>
+    <button class="go hide" id="next">التالي</button>
+  </div>
+
+  <div class="card end hide" id="end">
+    <p class="big" id="eb"></p>
+    <h2 id="eh"></h2>
+    <p id="et" style="text-align:center;margin:0"></p>
+    <div class="sdg">
+      <b>سرّ جدول ٩:</b> اجمع رقمَي الناتج يصبح ٩ دائمًا. مثال: ٩ × ٧ = ٦٣، و٦ + ٣ = ٩.
+      <p style="margin:8px 0 0">حين نزرع ونوزّع الطعام ولا نرمي الخبز والفاكهة، نساعد في القضاء على الجوع، وهذا هو الهدف ٢.</p>
+    </div>
+    <button class="go" id="again">العب من جديد</button>
+  </div>
+</div>
+<script>
+var order=[],i=0,total=0,right=0,done=false;
+function $(id){return document.getElementById(id)}
+function N(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t}return a}
+function opts(ans){
+  var c=[ans+9,ans-9,ans+10,ans-10,ans+1,ans-1,ans+18,ans+2],s={},r=[ans];s[ans]=1;
+  shuf(c).forEach(function(v){if(r.length<4&&v>0&&!s[v]){s[v]=1;r.push(v)}});
+  return shuf(r)
+}
+function start(){order=shuf([1,2,3,4,5,6,7,8,9,10]);i=0;total=0;right=0;$("tot").textContent="٠";$("end").classList.add("hide");$("game").classList.remove("hide");show()}
+function show(){
+  var n=order[i],ans=9*n;done=false;
+  $("step").textContent="سلّة رقم "+N(i+1)+" من "+N(10);
+  $("story").textContent="عندنا "+N(n)+(n===1?" سلّة":n<=10&&n>2?" سلال":" سلّتان")+"، وفي كل سلّة ٩ تفاحات 🍎. كم تفاحة معًا؟";
+  if(n===2)$("story").textContent="عندنا سلّتان، وفي كل سلّة ٩ تفاحات 🍎. كم تفاحة معًا؟";
+  var b=$("bk");b.innerHTML="";
+  for(var k=0;k<n;k++){var sp=document.createElement("span");sp.textContent="🧺";sp.style.animationDelay=(k*60)+"ms";b.appendChild(sp)}
+  $("eq").textContent="9 × "+n+" = ؟";
+  $("fb").className="fb";$("next").classList.add("hide");
+  var box=$("opts");box.innerHTML="";
+  opts(ans).forEach(function(v){
+    var o=document.createElement("button");o.className="opt";o.textContent=N(v);o.setAttribute("data-v",v);
+    o.onclick=function(){pick(o,v)};box.appendChild(o)
+  })
+}
+function rain(){
+  for(var k=0;k<14;k++){var e=document.createElement("div");e.className="rain";e.textContent="🍎";
+    e.style.left=(Math.random()*95)+"vw";e.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(e);
+    setTimeout(function(x){return function(){x.remove()}}(e),2200)}
+}
+function pick(btn,v){
+  if(done)return;done=true;
+  var n=order[i],ans=9*n,fb=$("fb");
+  Array.prototype.forEach.call($("opts").children,function(c){c.disabled=true;if(+c.getAttribute("data-v")===ans)c.classList.add("ok")});
+  var hint=" الناتج "+N(ans)+(ans>=10?"، ومجموع رقميه "+N(String(ans).split("").reduce(function(a,d){return a+ +d},0)):"");
+  if(v===ans){right++;total+=ans;$("tot").textContent=N(total);fb.textContent="رائع! دخلت "+N(ans)+" تفاحة الصندوق. "+hint;fb.className="fb ok";rain()}
+  else{btn.classList.add("no");fb.textContent="لا بأس! "+hint+(ans>=10?" (جدول ٩: مجموع الرقمين = ٩)":"");fb.className="fb no"}
+  var x=$("next");x.textContent=i===9?"شاهد النتيجة":"السلّة التالية";x.classList.remove("hide");x.focus()
+}
+$("next").onclick=function(){if(i<9){i++;show()}else finish()};
+function finish(){
+  $("game").classList.add("hide");$("end").classList.remove("hide");
+  $("eb").textContent=right===10?"🏆":right>=7?"🌟":"🍎";
+  $("eh").textContent="أجبتَ "+N(right)+" من ١٠ بشكل صحيح";
+  $("et").textContent="وزّعتَ "+N(total)+" تفاحة على العائلات!"+(right<10?" العب مرة أخرى لتجمع أكثر.":" أنتَ بطل جدول ٩!");
+  if(right>=7)rain()
+}
+$("again").onclick=start;
+start();
+</script>
+</body>
+</html>
