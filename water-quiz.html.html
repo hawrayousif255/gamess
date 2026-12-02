@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حُرّاس الماء – فعل الأمر ولا الناهية</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#bdeefc;--bg2:#e9fbff;--card:#ffffff;--ink:#0d3b4c;--mute:#3f6f80;--deep:#0b7fb0;--water:#27c3f0;--ok:#1d9a5c;--okbg:#d9f7e7;--no:#d4501a;--nobg:#ffe6da;--o1:#ffb3c1;--o2:#ffe08a;--o3:#b9a8ff;--oink:#2b1d3a;--line:#a9dff0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#06202c;--bg2:#0c3a4e;--card:#124a60;--ink:#e8f8ff;--mute:#a8d3e2;--deep:#3bb6e6;--water:#43d0f7;--ok:#6fe0a8;--okbg:#14513d;--no:#ffb08a;--nobg:#5a3022;--o1:#a8324f;--o2:#9a7a0c;--o3:#5b46b8;--oink:#fff;--line:#1f6a86}}
+:root[data-theme="dark"]{--bg1:#06202c;--bg2:#0c3a4e;--card:#124a60;--ink:#e8f8ff;--mute:#a8d3e2;--deep:#3bb6e6;--water:#43d0f7;--ok:#6fe0a8;--okbg:#14513d;--no:#ffb08a;--nobg:#5a3022;--o1:#a8324f;--o2:#9a7a0c;--o3:#5b46b8;--oink:#fff;--line:#1f6a86}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Baloo Bhaijaan 2","Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.6;background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow-x:hidden}
+.bub{position:fixed;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.25);pointer-events:none;animation:rise linear infinite;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) translateX(20px)}}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px}
+.head{display:flex;align-items:center;gap:10px}
+.mas{font-size:3.2rem;line-height:1;animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.mas.jump{animation:jump .7s ease}
+.mas.sad{animation:shake .5s ease}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-5deg)}}
+@keyframes jump{30%{transform:translateY(-26px) scale(1.25,.9)}60%{transform:translateY(0) scale(.9,1.15)}100%{transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-8px) rotate(-8deg)}40%,80%{transform:translateX(8px) rotate(8deg)}}
+.talk{background:var(--card);border:3px solid var(--deep);border-radius:18px;padding:4px 12px;font-weight:800;font-size:1.05rem;position:relative;flex:1}
+.talk::before{content:"";position:absolute;right:-11px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--deep);transform:scaleX(-1)}
+h1{font-size:1.6rem;font-weight:800;margin:8px 0 0;color:var(--deep)}
+.sub{margin:0 0 10px;color:var(--mute);font-size:.95rem}
+.tank{position:relative;height:50px;border:4px solid var(--deep);border-radius:20px;background:var(--card);overflow:hidden}
+.fill{position:absolute;inset:0 0 0 auto;width:0;transition:width .8s cubic-bezier(.3,1.4,.5,1);background:repeating-linear-gradient(115deg,var(--water) 0 14px,#6fe0ff 14px 28px);background-size:56px 100%;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:56px 0}}
+.tank span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;text-shadow:0 0 6px var(--card),0 0 6px var(--card),0 0 6px var(--card)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 6px 0 var(--line)}
+.step{color:var(--mute);font-size:.95rem}
+.q{font-size:1.4rem;font-weight:800;margin:0 0 6px}
+.s{font-size:1.35rem;font-weight:700;background:var(--okbg);border-radius:14px;padding:8px 12px;margin:8px 0 12px;text-align:center}
+.opts{display:grid;gap:12px;margin-top:10px}
+.opt{font:inherit;font-size:1.35rem;font-weight:800;padding:14px;border-radius:18px;border:0;color:var(--oink);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s,box-shadow .12s;animation:in .4s ease backwards}
+.opt:nth-child(1){background:var(--o1)}.opt:nth-child(2){background:var(--o2)}.opt:nth-child(3){background:var(--o3)}
+.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.16s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+@keyframes in{from{transform:translateY(16px) scale(.9);opacity:0}}
+.opt:focus-visible,.go:focus-visible{outline:4px solid var(--deep);outline-offset:2px}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{opacity:1;background:var(--ok);color:#fff;animation:jump .7s ease}
+.opt.no{opacity:1;background:var(--no);color:#fff;animation:shake .5s ease}
+.fb{display:none;margin-top:12px;padding:10px 12px;border-radius:14px;font-weight:700}
+.fb.ok{display:block;background:var(--okbg)}.fb.no{display:block;background:var(--nobg)}
+.go{font:inherit;font-size:1.2rem;font-weight:800;width:100%;margin-top:12px;padding:13px;border:0;border-radius:18px;background:var(--deep);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.hide{display:none}
+.stars{text-align:center;font-size:2.6rem;margin:0}
+.stars span{display:inline-block;animation:jump .8s ease backwards}
+.end h2{text-align:center;margin:0 0 4px}
+.sdg{border:3px dashed var(--deep);border-radius:16px;padding:12px;margin-top:12px}
+.rule{margin:8px 0 0;padding:0 20px}
+.drop{position:fixed;top:-2rem;font-size:1.7rem;pointer-events:none;z-index:5;animation:fall 1.5s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(160deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bub,.drop{display:none}}
+</style>
+</head>
+<body>
+<script>
+for(var b=0;b<9;b++){var e=document.createElement("div");e.className="bub";var z=14+Math.random()*34;
+e.style.cssText="width:"+z+"px;height:"+z+"px;left:"+(Math.random()*96)+"vw;animation-duration:"+(9+Math.random()*9)+"s;animation-delay:-"+(Math.random()*12)+"s";document.body.appendChild(e)}
+</script>
+<div class="wrap">
+  <div class="head"><div class="mas" id="mas">💧</div><div class="talk" id="talk">أنا قطرة! ساعدني أحمي الماء</div></div>
+  <h1>حُرّاس الماء</h1>
+  <p class="sub">الهدف ٦ من أهداف التنمية المستدامة: مياه نظيفة للجميع. املأ الخزّان بإجاباتك!</p>
+  <div class="tank" aria-label="خزّان الماء"><div class="fill" id="fill"></div><span id="tl">٠ / ٨</span></div>
+
+  <div class="card" id="game">
+    <div class="step" id="step"></div>
+    <p class="q" id="q"></p>
+    <div class="s hide" id="s"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" role="status"></div>
+    <button class="go hide" id="next">السؤال التالي</button>
+  </div>
+
+  <div class="card end hide" id="end">
+    <p class="stars" id="stars"></p>
+    <h2 id="eh"></h2>
+    <p id="et" style="text-align:center;margin:0"></p>
+    <div class="sdg"><b>تذكّر:</b>
+      <ul class="rule">
+        <li>فعل الأمر يطلب فعل شيء، مثل: <b>أغلِقْ</b> الصنبورَ.</li>
+        <li>«لا» الناهية تطلب ترك شيء، ويأتي بعدها فعل مجزوم، مثل: لا <b>تُسرِفْ</b>.</li>
+      </ul>
+      <p style="margin:8px 0 0">الماء النظيف حقّ لكل طفل. حين نوفّر الماء نساعد في تحقيق الهدف ٦.</p>
+    </div>
+    <button class="go" id="again">العب من جديد</button>
+  </div>
+</div>
+<script>
+var Q=[
+{q:"أيُّ جملة فيها فعل أمر؟",o:["أغلِقِ الصنبورَ بعد الاستعمال","يغلقُ الولدُ الصنبورَ","أغلقَ الولدُ الصنبورَ"],a:0,e:"«أغلِقْ» يطلب فعل شيء الآن، فهو فعل أمر."},
+{q:"ما فعل الأمر من الفعل «يُوَفِّرُ»؟",o:["وفِّرْ","يوفِّرُ","وفَّرَ"],a:0,e:"فعل الأمر من «يوفّر» هو «وفِّرْ»، ويُبنى على السكون."},
+{q:"أكمل بـ «لا» الناهية:",s:"لا ____ في الماء.",o:["تُسرِفْ","تُسرِفُ","أسرفَ"],a:0,e:"بعد «لا» الناهية يأتي الفعل المضارع مجزومًا بالسكون: لا تُسرِفْ."},
+{q:"اختر فعل الأمر في الجملة:",s:"اسقِ الشجرةَ بماء قليل.",o:["اسقِ","الشجرةَ","قليل"],a:0,e:"«اسقِ» يطلب فعل السقي، فهو فعل أمر."},
+{q:"ماذا تفيد «لا» في الجملة؟",s:"لا تُلوِّثِ النهرَ.",o:["النهي","الأمر","السؤال"],a:0,e:"«لا» هنا تنهى عن التلويث، فهي «لا» الناهية."},
+{q:"أكمل بفعل أمر:",s:"____ يديكَ بالماء والصابون.",o:["اغسِلْ","غسلَ","يغسلُ"],a:0,e:"نطلب الغسل فنقول: اغسِلْ."},
+{q:"أكمل بـ «لا» الناهية:",s:"لا ____ الماءَ على الأرض.",o:["تسكُبْ","تسكُبُ","سكبَ"],a:0,e:"الفعل بعد «لا» الناهية مجزوم: لا تسكُبْ."},
+{q:"أيُّ جملة فيها نهي؟",o:["لا تتركِ الصنبورَ مفتوحًا","لا أحدَ في الحديقة","ما تركتُ الصنبورَ مفتوحًا"],a:0,e:"«لا تتركِ» تنهى عن الترك، أما «لا أحدَ» فهي نفي."}
+];
+var order=[],i=0,score=0,done=false;
+function $(id){return document.getElementById(id)}
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=a[j];a[j]=a[k];a[k]=t}return a}
+function N(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function say(t,c){$("talk").textContent=t;var m=$("mas");m.className="mas";void m.offsetWidth;if(c)m.className="mas "+c}
+function tank(){$("fill").style.width=(score/Q.length*100)+"%";$("tl").textContent=N(score)+" / "+N(Q.length)}
+function rain(){for(var k=0;k<14;k++){var e=document.createElement("div");e.className="drop";e.textContent="💧";
+e.style.left=(Math.random()*95)+"vw";e.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(e);
+setTimeout(function(x){return function(){x.remove()}}(e),2300)}}
+function start(){order=shuf(Q);i=0;score=0;tank();$("end").classList.add("hide");$("game").classList.remove("hide");say("أنا قطرة! ساعدني أحمي الماء","");show()}
+function show(){
+  var x=order[i];done=false;
+  $("step").textContent="السؤال "+N(i+1)+" من "+N(Q.length);
+  $("q").textContent=x.q;
+  var s=$("s");if(x.s){s.textContent=x.s;s.classList.remove("hide")}else s.classList.add("hide");
+  $("fb").className="fb";$("next").classList.add("hide");
+  var box=$("opts");box.innerHTML="";
+  shuf(x.o).forEach(function(t){
+    var b=document.createElement("button");b.className="opt";b.textContent=t;
+    b.onclick=function(){pick(b,t)};box.appendChild(b)
+  })
+}
+function pick(b,t){
+  if(done)return;done=true;
+  var x=order[i],good=t===x.o[x.a],fb=$("fb");
+  Array.prototype.forEach.call($("opts").children,function(c){c.disabled=true;if(c.textContent===x.o[x.a])c.classList.add("ok")});
+  if(good){score++;tank();fb.textContent="أحسنتَ! "+x.e;fb.className="fb ok";say(["يا سلام! 🎉","ممتاز!","أنتَ بطل!"][score%3],"jump");rain()}
+  else{b.classList.add("no");fb.textContent="لا بأس، تعلّم معي. "+x.e;fb.className="fb no";say("لا تيأس، جرّب التالي!","sad")}
+  var n=$("next");n.textContent=i===Q.length-1?"شاهد النتيجة":"السؤال التالي";n.classList.remove("hide");n.focus()
+}
+$("next").onclick=function(){if(i<Q.length-1){i++;show()}else finish()};
+function finish(){
+  $("game").classList.add("hide");$("end").classList.remove("hide");
+  var n=score>=7?3:score>=4?2:1,h="";
+  for(var k=0;k<3;k++)h+='<span style="animation-delay:'+(k*.2)+'s">'+(k<n?"⭐":"☆")+"</span>";
+  $("stars").innerHTML=h;
+  $("eh").textContent=score===Q.length?"خزّانك ممتلئ! 💧":"جمعتَ "+N(score)+" من "+N(Q.length)+" 💧";
+  $("et").textContent=score===Q.length?"أنتَ حارس ماء ماهر، وأتقنتَ فعل الأمر و«لا» الناهية.":"أعد اللعب لتملأ الخزّان كله.";
+  say(score>=7?"أنتَ حارس الماء الأول! 🏆":"أحسنتَ المحاولة!","jump");if(score>=5)rain()
+}
+$("again").onclick=start;
+start();
+</script>
+</body>
+</html>
